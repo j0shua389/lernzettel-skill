@@ -24,6 +24,8 @@ Ein Skill für [Claude](https://claude.ai), der aus deinem Unterrichtsmaterial e
   - Jeder neue Begriff und jeder Rechenschritt wird beim ersten Auftreten erklärt, mit Einheit und Zahlenbeispiel.
   - Jedes Symbol hat genau eine Bedeutung.
   - Zu jedem Vorgang gibt es eine Erklärkette.
+- **Originalgrafiken.** Abbildungen aus dem Material und von verlinkten Seiten (z. B. inf-schule) werden scharf, zugeschnitten und mit Quelle übernommen. Wichtige bekommen nummerierte Markierungen mit Legende. Eigene Zeichnungen gibt es nur, wo kein Original existiert. Verlinkte Seiten werden komplett ausgewertet, Text und Bilder.
+- **Höchstens ~25 Seiten** oder deine Wunschlänge, vorher eingeplant: Bilder nur so groß wie nötig, keine doppelten Grafiken, lange Programme zweispaltig, bei Bedarf schmaler Rand.
 - **Saubere Grafiken.** Skizzen aus deinen Notizen werden neu gezeichnet, Achsen beschriftet, nichts überlappt. Jede PDF-Seite wird vor der Lieferung angesehen. Zu breite Formeln werden automatisch verkleinert.
 - **Länge passend zum Stoff.** Kleines Thema ¼–½ Seite, großes 1–2 Seiten, gewichtet nach Prüfungsrelevanz (★★★/★★/★). Das ergibt kein Skript, aber auch keine Textwand.
 - **Prüfungskompetenz.**
@@ -84,12 +86,14 @@ python build_pdf.py "Lernzettel Physik – Kondensator.md" --lang de --aids "FS,
 | --- | --- |
 | `--lang de\|en\|fr\|es` | Sprache der Überschrift „Lösungen“ |
 | `--aids "FS,Buch"` | Quellenmarken, die mit diesen Kürzeln beginnen, werden türkis (erlaubte Hilfsmittel) |
+| `--narrow` | 10 mm Rand statt Notizrand |
 | `--out datei.pdf` | Zieldatei (Standard: neben der .md) |
 
 Das Skript macht Folgendes:
 - setzt ` ```latex `-Blöcke mit KaTeX
 - macht aus Absätzen, die mit einem Etikett beginnen, farbige Kästen
-- bettet lokale Bilder ein
+- bettet lokale Bilder ein; `![Titel|60](bild.png)` setzt die Breite auf 60 %
+- setzt Codeblöcke ab 30 Zeilen zweispaltig, verkleinert zu breite Formeln und gibt die Seitenzahl aus
 - verschiebt `<details>`-Antworten in einen Lösungsteil am Ende
 
 ## English

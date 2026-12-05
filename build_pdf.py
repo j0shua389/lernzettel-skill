@@ -1,12 +1,14 @@
 """Render a Lernzettel markdown file to an A4 PDF for GoodNotes/Notability.
 
-Usage: python build_pdf.py <lernzettel.md> [--lang de|en|fr|es] [--aids "FS,Buch"] [--out file.pdf]
+Usage: python build_pdf.py <lernzettel.md> [--lang de|en|fr|es] [--aids "FS,Buch"] [--narrow] [--out file.pdf]
 
 - ```latex blocks are typeset with KaTeX (the Docs PDF export prints them as raw TeX).
 - <details><summary>Q</summary> answer </details> blocks: the question stays in place,
   the answer moves to a solutions section at the end, so the PDF works for active recall.
 - Paragraphs starting with a bold label (Merke:, Fehlerfalle:, ...) become coloured boxes.
-- ![caption](C:/path/img.png) local images are embedded (use widget screenshots for diagrams).
+- ![caption](C:/path/img.png) local images are embedded; ![caption|60](...) sets the width to 60%.
+- Code blocks over 30 lines are set in two columns. --narrow uses 10 mm margins.
+- Prints the page count, so a page limit can be checked.
 - Source tags like [Notizen 12.11.] or [Buch S. 204] are set small and grey; tags that start with an
   allowed exam aid (--aids, e.g. "FS,Buch") are teal, so they read as "look it up there".
 Works offline: marked and KaTeX are bundled in vendor/. Prints with Edge, Chrome or Chromium if one is
@@ -18,6 +20,7 @@ p = argparse.ArgumentParser()
 p.add_argument("md")
 p.add_argument("--lang", default="de")
 p.add_argument("--aids", default="", help="comma list of allowed exam aids, e.g. FS,Buch")
+p.add_argument("--narrow", action="store_true", help="10 mm margins instead of a notes margin")
 p.add_argument("--out")
 a = p.parse_args()
 
@@ -27,11 +30,15 @@ base = os.path.dirname(os.path.abspath(a.md))
 
 def embed(m):
     alt, src = m.group(1), m.group(2)
+    w = re.match(r"(.*)\|(\d{1,3})$", alt)
     path = src if os.path.isabs(src) else os.path.join(base, src)
     if not os.path.isfile(path):
         return m.group(0)
     mime = mimetypes.guess_type(path)[0] or "image/png"
     data = base64.b64encode(open(path, "rb").read()).decode()
+    if w:  # ![Titel|60](...) -> 60 % of the text width
+        t = w.group(1).replace('"', "&quot;")
+        return f'<img src="data:{mime};base64,{data}" alt="{t}" title="{t}" style="width:{w.group(2)}%">'
     return f"![{alt}](data:{mime};base64,{data})"
 
 
@@ -59,9 +66,11 @@ assets = f"<style>{css}</style>\n<script>{js}</script>"
 html = """<!DOCTYPE html><html lang="%(lang)s"><head><meta charset="utf-8"><title>%(title)s</title>
 %(assets)s
 <style>
-@page { size: A4; margin: 16mm 34mm 18mm 16mm; @bottom-right { content: counter(page) " / " counter(pages); font: 9pt system-ui; color: #888; } }
-/* 210mm - 16mm - 34mm margins: measure on screen at the printed width */
-body { margin: 0; } #c { width: 160mm; }
+@page { size: A4; margin: %(margin)s; @bottom-right { content: counter(page) " / " counter(pages); font: 9pt system-ui; color: #888; } }
+/* text width = 210mm minus left/right margin: measure on screen at the printed width */
+body { margin: 0; } #c { width: %(width)s; }
+pre { font-size: 8.5pt; line-height: 1.35; background: #f6f7fa; padding: 4pt 6pt; border-radius: 4pt; white-space: pre-wrap; }
+pre.cols { column-count: 2; column-gap: 6mm; column-rule: 0.5pt solid #d0d0d6; font-size: 8pt; }
 body { font: 10.5pt/1.5 "Segoe UI", system-ui, "Noto Sans", "DejaVu Sans", sans-serif; color: #1d1d1f; }
 h1 { font-size: 20pt; margin: 0 0 4pt; } h2 { font-size: 14pt; margin: 18pt 0 6pt; padding-bottom: 2pt; border-bottom: 1.5pt solid #3b6fd8; break-after: avoid; }
 h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
@@ -143,6 +152,7 @@ c.querySelectorAll('h2, details').forEach(el => {
   node.replaceWith(div);
 });
 if (sols.length) c.insertAdjacentHTML('beforeend', `<h2 style="break-before: page">%(sol)s</h2>` + sols.join(''));
+c.querySelectorAll('pre').forEach(pre => { if (pre.textContent.split('\\n').length > 30) pre.classList.add('cols'); });
 // Shrink display formulas that would run past the margin.
 document.fonts.ready.then(() => {
   c.querySelectorAll('.math').forEach(m => {
@@ -153,6 +163,8 @@ document.fonts.ready.then(() => {
   document.title = 'ready';
 });
 </script></body></html>""" % {"lang": a.lang, "title": title, "sol": sol_title, "assets": assets,
+                              "margin": "10mm 10mm 12mm 10mm" if a.narrow else "14mm 24mm 16mm 16mm",
+                              "width": "190mm" if a.narrow else "170mm",
                               "aids": json.dumps([x.strip() for x in a.aids.split(",") if x.strip()]),
                               "src": json.dumps(md).replace("</", "<\\/")}
 
@@ -187,5 +199,7 @@ else:
         page.pdf(path=out, prefer_css_page_size=True, print_background=True)
         b.close()
 with open(out, "rb") as f:
-    assert f.read(5) == b"%PDF-", "PDF not written"
+    pdf = f.read()
+assert pdf[:5] == b"%PDF-", "PDF not written"
 print(out)
+print("Seiten:", len(re.findall(rb"/Type\s*/Page\b", pdf)))
