@@ -60,6 +60,8 @@ html = """<!DOCTYPE html><html lang="%(lang)s"><head><meta charset="utf-8"><titl
 %(assets)s
 <style>
 @page { size: A4; margin: 16mm 34mm 18mm 16mm; @bottom-right { content: counter(page) " / " counter(pages); font: 9pt system-ui; color: #888; } }
+/* 210mm - 16mm - 34mm margins: measure on screen at the printed width */
+body { margin: 0; } #c { width: 160mm; }
 body { font: 10.5pt/1.5 "Segoe UI", system-ui, "Noto Sans", "DejaVu Sans", sans-serif; color: #1d1d1f; }
 h1 { font-size: 20pt; margin: 0 0 4pt; } h2 { font-size: 14pt; margin: 18pt 0 6pt; padding-bottom: 2pt; border-bottom: 1.5pt solid #3b6fd8; break-after: avoid; }
 h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
@@ -141,7 +143,15 @@ c.querySelectorAll('h2, details').forEach(el => {
   node.replaceWith(div);
 });
 if (sols.length) c.insertAdjacentHTML('beforeend', `<h2 style="break-before: page">%(sol)s</h2>` + sols.join(''));
-document.title = 'ready';
+// Shrink display formulas that would run past the margin.
+document.fonts.ready.then(() => {
+  c.querySelectorAll('.math').forEach(m => {
+    const k = m.querySelector('.katex-display > .katex') || m.firstElementChild; if (!k) return;
+    const avail = m.clientWidth - 16, w = k.scrollWidth;
+    if (w > avail) k.style.fontSize = (1.05 * avail / w).toFixed(3) + 'em';
+  });
+  document.title = 'ready';
+});
 </script></body></html>""" % {"lang": a.lang, "title": title, "sol": sol_title, "assets": assets,
                               "aids": json.dumps([x.strip() for x in a.aids.split(",") if x.strip()]),
                               "src": json.dumps(md).replace("</", "<\\/")}

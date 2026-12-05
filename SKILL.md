@@ -33,7 +33,15 @@ Fehlt ein Werkzeug (keine Claude Docs, kein Diagramm-Widget), gilt der Ersatzweg
 
 ### 2.1 Prüfungsrahmen
 
-Aus dem Material ermitteln, sonst einmal gesammelt fragen (nur was fehlt): Fach, Stufe, **Themen**, Datum, Aufgabenformat (Rechnen, Analyse, Erörterung, Übersetzung, Vokabeln, Multiple Choice …), Dauer, erlaubte Hilfsmittel (Buch, Formelsammlung, Wörterbuch, Taschenrechner), Sprache.
+**Erst das Material lesen, dann schreiben.** Nie einen ersten Entwurf aus allgemeinem Wissen erstellen und später „anpassen“: Seitenzahlen, Personen, Begriffe, Aufgabenformate und Konventionen kommen aus dem Material, sonst stimmen sie nicht.
+
+Aus dem Material ermitteln, sonst einmal gesammelt fragen (nur was fehlt):
+- Fach, Stufe, **Themen**, Datum, Dauer, Sprache.
+- **Genaue Grenze des Stoffs:** „bis S. 145“, „Kapitel 1–4“, „seit dem 3.11.“. Was dahinter liegt (z. B. ein späteres Kapitel), kommt nicht rein, auch nicht als Ausblick.
+- **Aufgabentypen und Teile der Prüfung** (Rechnen, Verständnis, Analyse, Monolog, Commentaire, Erörterung, Übersetzung, Vokabeln …) und ihre Gewichtung.
+- **Erlaubte Hilfsmittel** und was darin erlaubt ist (Buch mit Markierungen und Überschriften? Formelsammlung? Wörterbuch? Taschenrechner?).
+- **Ausgabe** von Lektüre und Buch (Verlag, Auflage, z. B. Reclam): Seiten- und Zeilenangaben müssen zur Ausgabe des Schülers passen, sonst sind sie wertlos.
+- **Gewünschte Länge**, falls der Nutzer eine Seitenzahl nennt; sie gilt dann vor §5.
 
 ### 2.2 Themen festlegen
 
@@ -44,7 +52,8 @@ Aus dem Material ermitteln, sonst einmal gesammelt fragen (nur was fehlt): Fach,
 ### 2.3 Notizen zu jedem Thema suchen
 
 Für jedes Thema aktiv nach Material suchen, nicht nur im Angehängten:
-- **Angehängtes zuerst vollständig lesen:** jede Seite, jedes Foto, jede PDF-Seite. Bilder ansehen, nicht nur Dateinamen. Handschrift sorgfältig entziffern; Unleserliches als offene Frage notieren, nicht raten.
+- **Angehängtes zuerst vollständig lesen:** jede Seite, jedes Foto, jede PDF-Seite, auch eingescannte und handschriftliche Seiten, Randnotizen und rote Korrekturen. Bilder ansehen, nicht nur Dateinamen. Handschrift sorgfältig entziffern; Unleserliches als offene Frage notieren, nicht raten.
+- **Seitenliste abhaken:** Für jede Quelle (Heft, jedes Arbeitsblatt, jede angegebene Buchseite) festhalten, welche Seiten es gibt und dass jede ausgewertet ist. Am Ende darf keine Seite fehlen, und jeder Versuch, jede Herleitung, jedes Diagramm und jede Skizze aus dem Heft muss im Zettel wiederzufinden sein.
 - **Weitere Quellen des Nutzers durchsuchen,** wenn er sie nennt oder die Verbindungen dafür da sind: Chat-Anhänge, Projektdateien, Google Drive, Notion, Claude Docs, frühere Lernzettel desselben Fachs (dort auch Stil und Lehrerhinweise).
 - **Suchbegriffe breit wählen:** Themenwort, Synonyme, Fachbegriffe, Formelzeichen, die Begriffe in der Unterrichtssprache *und* auf Deutsch/Englisch (Bili!), Namen (Autoren, Personen), Daten der Stunden, Buchseiten.
 - **Abdeckungstabelle** im Kopf (bei mehr als 4 Themen auch im Zettel, Abschnitt „Quellen & Abdeckung“ am Ende):
@@ -59,7 +68,7 @@ Für jedes Thema aktiv nach Material suchen, nicht nur im Angehängten:
 
 ### 2.4 Alte Kursarbeiten und Tests auswerten
 
-Korrigierte Arbeiten, Tests, Hausaufgaben-Korrekturen und Erwartungshorizonte sind das beste Material für die Lehrkraft-Vorlieben und die eigenen Schwachstellen. Liegen welche vor (oder gibt es sie in den durchsuchten Ordnern), werden sie vollständig gelesen, auch die Randbemerkungen, Punkte je Aufgabe und der Kommentar unter der Arbeit. Sonst einmal fragen, ob es welche gibt.
+Korrigierte Arbeiten, Tests, korrigierte Hausaufgaben und Aufsätze (z. B. eine Charakterisierung mit roten Anmerkungen) und Erwartungshorizonte sind das beste Material für die Lehrkraft-Vorlieben und die eigenen Schwachstellen. Liegen welche vor (oder gibt es sie in den durchsuchten Ordnern), werden sie vollständig gelesen, auch die Randbemerkungen, Punkte je Aufgabe und der Kommentar unter der Arbeit. Sonst einmal fragen, ob es welche gibt.
 
 **Lehrkraft-Vorlieben** (was gibt Punkte, was kostet sie):
 - Aufgabenformat und Operatoren, die sie benutzt; wie viele Punkte welcher Teil bringt (Erwartungshorizont).
@@ -91,6 +100,12 @@ Korrigierte Arbeiten, Tests, Hausaufgaben-Korrekturen und Erwartungshorizonte si
 **Rangfolge (höher schlägt niedriger):**
 1. **Lehrkraft:** Lehrerhinweise, Tafelbilder, Lehrerlösungen, Korrekturen in alten Arbeiten, Erwartungshorizonte.
 2. **Eigene Notizen** und Arbeitsblätter aus dem Unterricht.
+
+**Unterrichtsfassung übernehmen, nicht neu erfinden:**
+- **Konventionen und Bezeichnungen** genau wie im Unterricht: Stromrichtung (physikalisch/technisch) und die Hand dazu, Vorzeichen, Formelzeichen, Koordinaten, Gliederungsschemata. Ist unklar, welche gilt, vor dem Schreiben fragen.
+- **Schemata, Tabellen und Begriffe aus dem Unterricht** (z. B. Mittel der indirekten Charakterisierung, eine Aspekte-Tabelle, ein Analyse-Schema) unverändert als Gerüst nehmen; allgemeines Wissen ergänzt höchstens.
+- **Musterlösungen und Formulierungen der Lehrkraft** übernehmen: Aufbau, Lösungsweg, Antwortsatz, Fachausdrücke, typische Satzanfänge. Sie sind die Vorlage für Übungslösungen und Klausur-Formulierungen.
+- **Aufbau wie im Heft:** Reihenfolge der Themen und innerhalb eines Themas die Reihenfolge des Unterrichts (z. B. Versuch → Beobachtung → Erklärung → Formel → Anwendung).
 3. **Buch und Formelsammlung** – nur so weit, wie sie im Unterricht vorkamen.
 4. **Eigenes Wissen/Web** – nur zur Erklärung oder als markiertes Zusatzwissen.
 
@@ -105,6 +120,8 @@ Korrigierte Arbeiten, Tests, Hausaufgaben-Korrekturen und Erwartungshorizonte si
 - Dasselbe aus Notizen, Blatt und Buch einmal schreiben, nicht dreimal. Schreibweisen vereinheitlichen und den Unterschied einmal nennen.
 - **Alles nachprüfen:** jede Rechnung nachrechnen, jede Vers-/Zeilen-/Seitenangabe und jedes Zitat gegen den Text prüfen, Daten und Namen gegen das Buch. Fehler und Widersprüche kommen in den Abschnitt **„Fehler und Widersprüche in deinem Material“** (Fundstelle → was dort steht → was richtig ist → warum). Bei Fehlern der Lehrkraft (Arbeitsblatt, Tafel) höflich als „vermutlich Tippfehler, kurz nachfragen“ formulieren.
 - **Nichts erfinden:** keine ausgedachten Zitate, Seitenzahlen, Daten, Werte. Unsicheres kommt in „Offene Fragen“.
+- **Seitenzahlen nie schätzen:** nur aus der Ausgabe des Nutzers (§2.1), nachgesehen im Material. Lässt sich eine Seite nicht prüfen, steht sie mit „(Seite ungeprüft)“ da und in „Offene Fragen“; nie ein stilles „~S. 41“.
+- **Inhalte von außen mit einer zuverlässigen Quelle prüfen:** Was nicht im Material steht, aber gebraucht wird (Handlung einer Lektüre, Lebensdaten, Ablauf eines Ereignisses), gegen eine zuverlässige Quelle abgleichen (Lektürehilfe des Verlags, Prüfungsamt wie AQA, Fachlexikon, Reclam-Nachwort) und mit `[Web: …]`/`[allgemein]` als Zusatzwissen markieren. Im Abschluss-Bericht sagen, was der Nutzer selbst nachprüfen sollte.
 - **Quellenmarken** an jeder Formel, Definition, jedem Zitat, Faktum und jeder Aufgabe, immer im selben Format in eckigen Klammern, am Satz- oder Zeilenende:
 
 | Quelle | Marke |
@@ -127,7 +144,7 @@ Formelsammlung, Buch, Wörterbuch, Atlas, Periodensystem, Gesetzestext, Taschenr
 - **Liegt das Hilfsmittel als Datei/Foto vor, ganz lesen.** Es ist die Referenz für Schreibweisen und Formeln: Formeln in den Notizen dagegen prüfen, Unterschiede (Zeichen, Einheiten, Konventionen) als **Fehlerfalle** nennen.
 - **Was im Hilfsmittel steht, muss man finden und anwenden, nicht auswendig können:** Im Zettel steht dann nicht die ganze Herleitung, sondern die Fundstelle (Hilfsmittel-Marke, Farbe nach §4), was die Zeichen dort bedeuten und wann man die Formel nimmt. Was **nicht** im Hilfsmittel steht (Herleitungen, Bedingungen, Vorzeichenregeln, Interpretation), bekommt **Merke**.
 - **Hilfsmittel-Wegweiser:** eine Tabelle Thema → Fundstelle im Hilfsmittel → was man daraus braucht → Stolperstein (z. B. „FS S. 40 → ε₀, e, mₑ → FS rundet anders als das Buch“). Ist das Buch erlaubt, wird der Wegweiser zum Register fürs Buch.
-- **Darf man ins Hilfsmittel schreiben/markieren,** eine kurze Liste, was man vorher markieren sollte.
+- **Darf man ins Hilfsmittel schreiben/markieren,** eine **Eintragsliste**: Seite → Überschrift oder Stichwort zum Eintragen → was man dort markiert (z. B. „S. 34: ‚Verhaftung Roberts‘ – Zitat Z. 12–15 markieren“). So wird das Buch in der Prüfung selbst zum Lernzettel.
 - **Wörterbuch:** Nachschlagestrategie (nur Schlüsselwörter, Genus/Konstruktion prüfen, nicht jede Vokabel), typische Fallen beim Nachschlagen.
 - **Taschenrechner/GTR/CAS:** die Tastenfolgen bzw. Menüwege, die im Unterricht gezeigt wurden, als nummerierte Schritte, und was trotzdem auf dem Papier stehen muss (Ansatz, Zwischenergebnisse).
 
@@ -146,6 +163,7 @@ Jede Markierung = **fettes Etikett am Absatzanfang + feste Farbe**. Die Farbe tr
 
 - **Einzelne Wörter** in Listen oder Tabellen statt eines ganzen Absatzes: Kurzmarke in Klammern dahinter, `(nur Buch)` / `(Zusatz)` (en: `(book only)` / `(extra)`; fr: `(manuel)` / `(en plus)`; es: `(solo libro)` / `(extra)`).
 - **Allgemeines Fach- und Methodenwissen** (wie man ein Metrum bestimmt, Ableitungsregeln) ist kein Zusatzwissen und bleibt unmarkiert; markiert werden inhaltliche Fakten von außen.
+- **Zusatzwissen sparsam:** nur, wenn es das Verständnis eines Prüfungsthemas trägt, in 1–2 Sätzen. Was keinen Bezug zum Unterricht hat (weiterführende Integrale, Differentialgleichungen aus der Formelsammlung, die nicht dran waren, große Vergleichstabellen), fliegt raus.
 - **Legende** gleich nach dem Lead: nur die tatsächlich benutzten Kategorien, jede mit Etikett und Ein-Satz-Erklärung.
 - **Quellenmarken** (§3) sind klein und unauffällig; nur Marken eines **in der Prüfung erlaubten Hilfsmittels** sind **türkis**, damit man auf einen Blick sieht: „das finde ich in der Klausur nachgeschlagen“.
 - **Weitere Hervorhebung:** Fettdruck nur für Fachbegriffe (möglichst die im Kurs/Buch fetten), kein Unterstreichen, keine weiteren Farben.
@@ -179,7 +197,8 @@ Jede Markierung = **fettes Etikett am Absatzanfang + feste Farbe**. Die Farbe tr
 3. **Auf einen Blick:** die ganze Prüfung auf einer halben Seite – Übersichtsgrafik (wie hängen die Themen zusammen) oder 5–10 Kernsätze. Zum Wiederholen kurz vor der Prüfung.
 4. **Was die Lehrkraft sehen will:** Bewertungskriterien, Lehrerhinweise, Vorlieben und typische Punktabzüge aus alten Arbeiten (§2.4), darunter **Deine Schwachstellen aus den letzten Arbeiten** (3–5 Muster mit Gegenmittel, falls Arbeiten vorliegen), relevante **Operatoren** mit dem, was sie verlangen (nennen = aufzählen ohne Erklärung; erklären = Ursache und Folge; beurteilen = Kriterien, Abwägung, eigenes Urteil …), in der Prüfungssprache.
 5. **Hilfsmittel-Wegweiser** (§3.1), wenn in der Prüfung Hilfsmittel erlaubt sind.
-6. **Themenblöcke** in der Reihenfolge der Themenliste, max. 3 Überschriftenebenen. Jeder Block: 1–2 Sätze Kernaussage → Details → Beispiel aus dem Unterricht → Fehlerfallen an Ort und Stelle.
+6. **Themenblöcke** in der Reihenfolge der Themenliste bzw. des Unterrichts, max. 3 Überschriftenebenen. Jeder Block: 1–2 Sätze Kernaussage → Details → Beispiel aus dem Unterricht → Fehlerfallen an Ort und Stelle. Hat die Prüfung feste Teile (z. B. Verständnis / Analyse / Commentaire oder Résumé), die Inhalte **nach diesen Teilen** ordnen: je Teil, was man wissen muss, das Vorgehen und fertige Formulierungen. Tabellen statt Fließtext, nichts doppelt.
+   - **Grundlagen, die vorausgesetzt werden** (LGS lösen, Graphen von Funktionen verschiedenen Grades, Ableitungsregeln, Einheiten umrechnen, Zeitformen), kurz am Anfang des Blocks erklären, in dem sie gebraucht werden, mit einem Beispiel. Nicht davon ausgehen, dass sie sitzen.
 7. **Fachbegriffe/Vokabeln** (wenn viele): Tabelle Begriff → Kurs-Definition → Beispiel; in Fremdsprachen Wort → Übersetzung → Beispielsatz → Stolperstein (Genus, unregelmäßige Formen, falsche Freunde).
 8. **Fehler und Widersprüche in deinem Material.**
 9. **Übungsteil:** Aufgaben aus dem Unterricht Schritt für Schritt, dann neue Aufgaben (Lösungen zugeklappt).
@@ -193,6 +212,10 @@ Jede Markierung = **fettes Etikett am Absatzanfang + feste Farbe**. Die Farbe tr
 - **Text → Fachbegriff/Bedingung** (Stilmittel → Wirkung, Steckbrief → Gleichung) → zweispaltige Tabelle.
 - **Prozess, Rechenweg, Analyseschritte** → nummerierte Liste.
 - **Zusammenhänge mit Form** (Ursache–Wirkung, Kreislauf, Zeitstrahl, Figurenkonstellation, Stammbaum, Mindmap, Versuchsaufbau) → Grafik neu zeichnen (Doc: Widget-Diagramm, `guide(topic.diagram)`), Titel = Kernaussage, darunter 1–2 Sätze. Nie einen unscharfen Scan einfügen.
+- **Skizzen aus den Notizen** (Stammbaum, Zeitleiste, Versuchsaufbau, Figurenkonstellation, Tafelbild) immer als saubere Grafik übernehmen, nie als Text nacherzählen.
+- **Mathe und Naturwissenschaften:** zu Graphen, Flächen (Integral, Fläche zwischen Kurven), Verfahren (Newton, Tangente, Ebenen, Vektoren) und Versuchen eine Abbildung.
+- **Jede Grafik:** Achsen mit Größe und Einheit beschriftet, Werte an den Achsen, Beschriftungen ohne Überlappung, Winkel und Pfeile eindeutig. Vor der Abgabe ansehen.
+- **Erklärketten:** Zu jedem Vorgang, den man in der Prüfung erklären muss (Versuch, Prozess, Ursache–Folge), eine Kette als **Klausur-Formulierung**: „Ursache ⇒ … ⇒ … ⇒ Beobachtung“, jeder Pfeil ein Satz mit Begründung.
 - **Pflicht-Skizzen:** Was man in der Prüfung selbst zeichnen können muss (Feldlinienbild, Schaltplan, Klimadiagramm, Versuchsaufbau, Zeitleiste), kommt als Grafik in den Zettel. Jede Grafik danach per Screenshot-Read prüfen: nichts abgeschnitten, keine Linie durch Text.
 - **Grafik aus dem Material, die nicht neu gezeichnet wird** → Verweis + 2–3 Sätze „Was zeigt sie, was muss man ablesen können?“.
 - **Gedichte, Liedtexte, Verse** → Blockzitat mit Versnummern, jede Zeile mit `\` am Ende.
@@ -214,14 +237,19 @@ Jede Markierung = **fettes Etikett am Absatzanfang + feste Farbe**. Die Farbe tr
 
 - **Abgesetzte Formeln** → ```latex-Codeblock mit reinem TeX, ohne `$`. Mehrschrittige Rechnungen in `\begin{aligned} … \end{aligned}`, Einheiten mit `\text{ m}`, Dezimalkomma als `{,}` (z. B. `1{,}54`) in Sprachen mit Dezimalkomma.
 - **Im Fließtext kein LaTeX:** Unicode statt Markup (U_ind, B², x₀, ·, →, ≈, Δ, μ, √). Normale Zahlen, Daten und einfache Einheiten nie in LaTeX.
+- **Nur die Formeln in LaTeX,** alles andere ist normaler Text, normale Tabellen und Listen.
 - **Jede Formel prüfen:** Klammern paarig, nichts verschluckt, jedes Symbol beim ersten Auftreten erklärt (Größe, Einheit).
-- Formeln aus der Formelsammlung mit Seitenverweis; herzuleitende Formeln mit Herleitung in 2–4 Zeilen.
+- **Jedes Symbol hat genau eine Bedeutung** im ganzen Zettel (nicht E für Feldstärke und Energie, nicht N für Windungszahl und Teilchenzahl): bei Doppelbelegung Indizes oder andere Zeichen (E_el, W). Abweichungen zur Formelsammlung stehen in der Legende.
+- **Jeden Schritt erklären:** Jeder neue Fachbegriff (Flächennormale, Driftgeschwindigkeit …) und jeder Rechen- oder Umformungsschritt (Ableiten nach der Zeit, Kürzen, Einsetzen) wird beim ersten Auftreten in einem Satz erklärt, mit Einheit und einem Zahlenbeispiel. Physikalisch und sprachlich genau formulieren; Bilder wie „ein Streifen der Länge v“ vermeiden, wenn sie schief sind.
+- **Formelsammlung kennzeichnen:** Formeln, die genau so in der Formelsammlung stehen, mit Hilfsmittel-Marke und Seite (`[FS S. 30]`); alle anderen als „herleiten“ oder „auswendig“ markieren, herzuleitende mit Herleitung in 2–4 Zeilen.
 
 ## 9. Übungsteil und Selbsttest
 
 - **Aufgaben aus dem Material** Schritt für Schritt: Gegeben/Gesucht → Ansatz → Rechnung bzw. Argumentation → Ergebnis mit Einheit/Antwortsatz → Fehlerfalle. Alles selbst nachgerechnet.
 - **Aufgaben aus alten Arbeiten** (§2.4) mit korrekter Lösung; dort, wo Punkte verloren gingen, die Fehlerfalle dazu.
-- **Neue Übungsaufgaben** (3–8): decken alle Aufgabentypen der Prüfung ab, Schwerpunkt auf den eigenen Schwachstellen, gemischt statt themenweise sortiert, von leicht (Wiedergeben) bis schwer (Anwenden, Beurteilen). Lösungen zugeklappt: `<details><summary>Lösung 1</summary> … </details>`.
+- **Nur Aufgaben, die dran waren:** Aufgaben aus dem Material, das als prüfungsrelevant gilt. Buchaufgaben nur, wenn sie im Unterricht oder als Hausaufgabe dran waren; das Buch liefert dann die Aufgabenstellung, die Lösung folgt dem Unterrichtsweg.
+- **Typische Verständnisfragen vorwegnehmen** (Was bedeutet die Fläche unter dem Graphen? Warum das Minuszeichen? Was ist der Unterschied zwischen B und Φ?) und im Themenblock beantworten. Stellt der Nutzer später Rückfragen, kommen die Antworten in den Zettel.
+- **Neue Übungsaufgaben** (3–8), nur vom Typ der Aufgaben aus dem Unterricht und als eigene gekennzeichnet: decken alle Aufgabentypen der Prüfung ab, Schwerpunkt auf den eigenen Schwachstellen, gemischt statt themenweise sortiert, von leicht (Wiedergeben) bis schwer (Anwenden, Beurteilen). Lösungen zugeklappt: `<details><summary>Lösung 1</summary> … </details>`.
 - **Selbsttest:** 8–15 Fragen zum Abdecken, keine reinen Ja/Nein-Fragen, mindestens ein Drittel Verständnis- und Transferfragen. Antworten zugeklappt, die Frage steht in `<summary>`.
 - Material von außen (fremder Übungstext) als Zusatzwissen kennzeichnen.
 
@@ -237,7 +265,7 @@ Jede Markierung = **fettes Etikett am Absatzanfang + feste Farbe**. Die Farbe tr
 1. Den fertigen Zettel als Markdown-Datei schreiben, Inhalt identisch zum Doc, als `<Titel>.md` in den Ausgabeordner (Tabelle „Umgebung“ oben, oder den Ordner, den der Nutzer nennt). Byline als Klartext, Toggles als `<details><summary>…</summary>` mit Leerzeilen, LaTeX als ```latex-Blöcke, Etiketten wie in §4.
 2. Diagramme: pro Docs-Widget `read(…, engine="widget", payload={"kind":"screenshot"})`; das PNG landet als Datei. Ohne Widget das Diagramm als SVG-Datei schreiben oder mit Python (matplotlib) als PNG zeichnen. In der Markdown-Datei mit `![Kernaussage](<absoluter Bildpfad>)` an der Stelle des Diagramms einbinden.
 3. Rendern: `python -X utf8 "<Skill-Ordner>/build_pdf.py" "<Titel>.md" --lang de|en|fr|es --aids "FS,Buch"`. `--aids` = Kürzel der erlaubten Hilfsmittel (weglassen, wenn keine). Das Skript setzt die Formeln (KaTeX), färbt Etiketten-Absätze, Kurzmarken und Hilfsmittel-Marken nach §4, setzt Quellenmarken klein und grau, lässt rechts Rand für Notizen und verschiebt alle Lösungen in einen Lösungsteil am Ende. Läuft offline (KaTeX und marked liegen im Ordner `vendor/`). Druckt mit Edge, Chrome oder Chromium; ist keiner installiert, mit Playwright (`pip install playwright && playwright install chromium`). Scheitert beides, dem Nutzer die .md-Datei geben und den Fehler nennen; nie ein PDF mit rohem LaTeX ausliefern.
-4. PDF ansehen (Seiten als Bild lesen; in der App z. B. mit `pdftoppm -png -r 80` in Bilder umwandeln und ansehen), mindestens Seiten mit Formeln, Tabellen, Grafiken und den Lösungsteil. Fehler im Markdown beheben, neu rendern.
+4. **Jede PDF-Seite ansehen** (als Bild; in der App z. B. mit `pdftoppm -png -r 80` umwandeln). Prüfen: keine Formel über den Rand (lange Formeln umbrechen: `aligned` mit Zeilenumbruch), alle Zeichen dargestellt (keine Kästchen statt ², ⇒, ε), Tabellen vollständig und lesbar, Grafiken scharf und nicht abgeschnitten, Lösungen am Ende. Fehler im Markdown beheben, neu rendern, erneut ansehen.
 5. PDF dem Nutzer geben (Tabelle „Umgebung“) und den Doc-Link nennen.
 
 ## 11. Prüfung vor der Lieferung (Pflicht, nie überspringen)
@@ -272,6 +300,11 @@ Jeder Fund kommt in „Fehler und Widersprüche in deinem Material“, mit Beleg
 - [ ] Material vollständig geprüft (11.1), alle Funde im Fehler-Abschnitt?
 - [ ] Behauptungsliste abgearbeitet, alle Rechnungen mit Python nachgerechnet (11.2)?
 - [ ] Zweitprüfung gelaufen, alle berechtigten Funde behoben?
+- [ ] Erst Material gelesen, jede Seite jeder Quelle abgehakt, nichts aus dem Heft weggelassen?
+- [ ] Stoffgrenze eingehalten (nichts nach der letzten Seite/dem letzten Kapitel), Seitenzahlen aus der Ausgabe des Schülers, keine geschätzt?
+- [ ] Konventionen, Schemata, Musterlösungen und Reihenfolge wie im Unterricht?
+- [ ] Vorausgesetzte Grundlagen erklärt, jeder neue Begriff und Rechenschritt beim ersten Auftreten erklärt, jedes Symbol eindeutig?
+- [ ] Nur Aufgaben, die dran waren; Erklärketten für jeden Vorgang?
 - [ ] Jedes Thema abgedeckt, jede Lücke gemeldet, nichts außerhalb der Themen im Kern?
 - [ ] Alte Arbeiten ausgewertet (falls vorhanden): Vorlieben als Lehrerhinweise, Schwachstellen als Fehlerfallen, Abschnitt und Übungen dazu?
 - [ ] Inhalt im Wortlaut des Unterrichts; Buch-only-Inhalte gelb markiert oder weggelassen?
@@ -279,9 +312,9 @@ Jeder Fund kommt in „Fehler und Widersprüche in deinem Material“, mit Beleg
 - [ ] Jede Aussage mit Quellenmarke im einheitlichen Format; Hilfsmittel-Marken türkis, Wegweiser vorhanden, wenn Hilfsmittel erlaubt?
 - [ ] Jede LaTeX-Formel vollständig, kein LaTeX im Fließtext?
 - [ ] „Auf einen Blick“ vorhanden, Länge je Thema passend zu Umfang und Relevanz (§5), Absätze ≤ 3 Sätze?
-- [ ] Pflicht-Skizzen da und per Screenshot geprüft?
+- [ ] Skizzen aus den Notizen und Pflicht-Skizzen als Grafik da, Achsen beschriftet, nichts überlappt, per Screenshot geprüft?
 - [ ] Übungslösungen und Selbsttest-Antworten zugeklappt?
 - [ ] Doc einmal komplett gelesen (`read` als view): Tippfehler, falsche Sonderzeichen, zusammengelaufene Verse?
-- [ ] PDF gerendert, angesehen und geschickt?
+- [ ] PDF gerendert, **jede Seite** angesehen (Rand, Zeichen, Tabellen) und geliefert?
 
-**Abschluss-Bericht an den Nutzer** (3–5 Sätze): was abgedeckt ist, wie geprüft wurde (nachgerechnet, Zweitprüfung), welche Fehler im Material korrigiert wurden, welche Themen nur aus dem Buch stammen, was offen blieb (fehlende Notizen, unleserliche Stellen, Fragen an die Lehrkraft), dazu Doc-Link und PDF.
+**Abschluss-Bericht an den Nutzer** (3–5 Sätze): was abgedeckt ist, wie geprüft wurde (nachgerechnet, Zweitprüfung), welche Fehler im Material korrigiert wurden, welche Themen nur aus dem Buch stammen, was offen blieb (fehlende Notizen, unleserliche Stellen, ungeprüfte Seitenzahlen, Fragen an die Lehrkraft), was nicht aus dem Material stammt und selbst nachgeprüft werden sollte, dazu Doc-Link und PDF.
