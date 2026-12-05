@@ -9,9 +9,10 @@ Usage: python build_pdf.py <lernzettel.md> [--lang de|en|fr|es] [--aids "FS,Buch
 - ![caption](C:/path/img.png) local images are embedded (use widget screenshots for diagrams).
 - Source tags like [Notizen 12.11.] or [Buch S. 204] are set small and grey; tags that start with an
   allowed exam aid (--aids, e.g. "FS,Buch") are teal, so they read as "look it up there".
-Needs Edge or Chrome and internet (marked + KaTeX load from jsDelivr).
+Works offline: marked and KaTeX are bundled in vendor/. Prints with Edge, Chrome or Chromium if one is
+installed, otherwise with Playwright (pip install playwright; playwright install chromium).
 """
-import argparse, base64, json, mimetypes, os, re, subprocess, sys, tempfile
+import argparse, base64, glob, json, mimetypes, os, re, shutil, subprocess, sys, tempfile
 
 p = argparse.ArgumentParser()
 p.add_argument("md")
@@ -38,13 +39,28 @@ md = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", embed, md)
 title = next((l[2:].strip() for l in md.splitlines() if l.startswith("# ")), "Lernzettel")
 sol_title = {"de": "Lösungen", "en": "Answers", "fr": "Solutions", "es": "Soluciones"}.get(a.lang, "Lösungen")
 
+vendor = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor")
+
+
+def read_vendor(name):
+    return open(os.path.join(vendor, name), encoding="utf-8").read()
+
+
+def font_uri(m):
+    data = base64.b64encode(open(os.path.join(vendor, "fonts", m.group(1)), "rb").read()).decode()
+    return f"url(data:font/woff2;base64,{data})"
+
+
+# Everything is inlined so the page needs no network and no file:// font access (blocked by CORS).
+css = re.sub(r"url\(fonts/([^)]+\.woff2)\)", font_uri, read_vendor("katex.min.css"))
+js = (read_vendor("katex.min.js") + "\n" + read_vendor("marked.min.js")).replace("</script", "<\\/script")
+assets = f"<style>{css}</style>\n<script>{js}</script>"
+
 html = """<!DOCTYPE html><html lang="%(lang)s"><head><meta charset="utf-8"><title>%(title)s</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+%(assets)s
 <style>
 @page { size: A4; margin: 16mm 34mm 18mm 16mm; @bottom-right { content: counter(page) " / " counter(pages); font: 9pt system-ui; color: #888; } }
-body { font: 10.5pt/1.5 "Segoe UI", system-ui, sans-serif; color: #1d1d1f; }
+body { font: 10.5pt/1.5 "Segoe UI", system-ui, "Noto Sans", "DejaVu Sans", sans-serif; color: #1d1d1f; }
 h1 { font-size: 20pt; margin: 0 0 4pt; } h2 { font-size: 14pt; margin: 18pt 0 6pt; padding-bottom: 2pt; border-bottom: 1.5pt solid #3b6fd8; break-after: avoid; }
 h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
 p, li { margin: 3pt 0; } ul, ol { padding-left: 16pt; } ul > li { list-style-type: "–  "; }
@@ -126,7 +142,7 @@ c.querySelectorAll('h2, details').forEach(el => {
 });
 if (sols.length) c.insertAdjacentHTML('beforeend', `<h2 style="break-before: page">%(sol)s</h2>` + sols.join(''));
 document.title = 'ready';
-</script></body></html>""" % {"lang": a.lang, "title": title, "sol": sol_title,
+</script></body></html>""" % {"lang": a.lang, "title": title, "sol": sol_title, "assets": assets,
                               "aids": json.dumps([x.strip() for x in a.aids.split(",") if x.strip()]),
                               "src": json.dumps(md).replace("</", "<\\/")}
 
@@ -136,9 +152,30 @@ open(tmp, "w", encoding="utf-8").write(html)
 browsers = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
             r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
             r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "google-chrome", "chromium"]
-exe = next((b for b in browsers if os.path.isfile(b)), browsers[-2])
-subprocess.run([exe, "--headless", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=20000",
-                f"--print-to-pdf={out}", "file:///" + tmp.replace("\\", "/")], check=True, capture_output=True)
-assert os.path.isfile(out) and open(out, "rb").read(5) == b"%PDF-", "PDF not written"
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+            "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"]
+browsers += [shutil.which(n) for n in ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable", "msedge")]
+# Playwright's own Chromium, if installed (e.g. in cloud sandboxes).
+browsers += sorted(glob.glob(os.path.expanduser("~/.cache/ms-playwright/chromium*/chrome-linux*/chrome")), reverse=True)
+exe = next((b for b in browsers if b and os.path.isfile(b)), None)
+if os.path.isfile(out):
+    os.remove(out)
+if exe:
+    subprocess.run([exe, "--headless", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer",
+                    "--virtual-time-budget=20000", f"--print-to-pdf={out}", "file:///" + tmp.replace("\\", "/").lstrip("/")],
+                   check=True, capture_output=True)
+else:
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        sys.exit("No Edge/Chrome/Chromium found. Install one, or: pip install playwright && playwright install chromium")
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(args=["--no-sandbox"])
+        page = b.new_page()
+        page.goto("file:///" + tmp.replace("\\", "/").lstrip("/"))
+        page.wait_for_function("document.title === 'ready'", timeout=30000)
+        page.pdf(path=out, prefer_css_page_size=True, print_background=True)
+        b.close()
+with open(out, "rb") as f:
+    assert f.read(5) == b"%PDF-", "PDF not written"
 print(out)

@@ -9,6 +9,18 @@ Ziel: ein Lernzettel, der direkt nach dem Erstellen fertig ist – fachlich korr
 
 Der Skill gilt für jedes Fach, jede Stufe (Unterstufe bis Uni) und jede Sprache. Sprache des Zettels = Unterrichtssprache des Fachs (Englisch-LK und Bili auf Englisch, Französisch auf Französisch, Latein und Physik auf Deutsch). Erklärungen, Etiketten und Überschriften in dieser Sprache; schwierige Fachbegriffe in Fremdsprachenfächern bei Bedarf mit Übersetzung in Klammern.
 
+**Umgebung.** Der Skill läuft in Claude Code (Desktop/CLI) und in der normalen Claude-App (claude.ai, Desktop, Mobil) mit aktivierter Code-Ausführung. Unterschiede:
+
+| | Claude Code | Claude-App |
+| --- | --- | --- |
+| Skill-Ordner (für `build_pdf.py`) | `~/.claude/skills/lernzettel/` | meist `/mnt/skills/user/lernzettel/`; sonst `find / -name build_pdf.py -path "*lernzettel*" 2>/dev/null` |
+| Material | Dateien, Ordner, Connectoren | Anhänge im Chat (unter `/mnt/user-data/uploads/`), Projektdateien, Connectoren (Drive, Notion …) |
+| Ausgabeordner | `~/Documents/Lernzettel/` oder vom Nutzer genannt | `/mnt/user-data/outputs/` |
+| PDF dem Nutzer geben | Datei senden (SendUserFile o. ä.) | Datei in `/mnt/user-data/outputs/` ablegen und als Download anbieten |
+| Zweitprüfung (§11.2) | Subagent | eigener zweiter Prüfdurchgang, falls kein Subagent-Werkzeug da ist |
+
+Fehlt ein Werkzeug (keine Claude Docs, kein Subagent, kein Diagramm-Widget), gilt jeweils der Ersatzweg im Abschnitt; der Rest des Skills bleibt gleich.
+
 ## 1. Was einen sehr guten Lernzettel ausmacht
 
 1. **Unterrichtstreu:** Er lehrt den Stoff so, wie er im Kurs behandelt wurde – mit den Begriffen, Definitionen, Lösungswegen und Schreibweisen der Lehrkraft.
@@ -37,7 +49,7 @@ Aus dem Material ermitteln, sonst einmal gesammelt fragen (nur was fehlt): Fach,
 
 Für jedes Thema aktiv nach Material suchen, nicht nur im Angehängten:
 - **Angehängtes zuerst vollständig lesen:** jede Seite, jedes Foto, jede PDF-Seite. Bilder ansehen, nicht nur Dateinamen. Handschrift sorgfältig entziffern; Unleserliches als offene Frage notieren, nicht raten.
-- **Weitere Quellen des Nutzers durchsuchen,** wenn er sie nennt oder die Werkzeuge dafür da sind: lokale Ordner (Glob/Grep), Google Drive, Notion, Claude Docs, frühere Lernzettel desselben Fachs (dort auch Stil und Lehrerhinweise).
+- **Weitere Quellen des Nutzers durchsuchen,** wenn er sie nennt oder die Werkzeuge dafür da sind: lokale Ordner, Chat-Anhänge und Projektdateien, Google Drive, Notion, Claude Docs, frühere Lernzettel desselben Fachs (dort auch Stil und Lehrerhinweise).
 - **Suchbegriffe breit wählen:** Themenwort, Synonyme, Fachbegriffe, Formelzeichen, die Begriffe in der Unterrichtssprache *und* auf Deutsch/Englisch (Bili!), Namen (Autoren, Personen), Daten der Stunden, Buchseiten.
 - **Abdeckungstabelle** im Kopf (bei mehr als 4 Themen auch im Zettel, Abschnitt „Quellen & Abdeckung“ am Ende):
 
@@ -223,13 +235,14 @@ Jede Markierung = **fettes Etikett am Absatzanfang + feste Farbe**. Die Farbe tr
 - Docs-Anleitung befolgen: Doc zuerst mit Gliederung (ein `pending`-Block pro Abschnitt) anlegen, öffnen, dann Abschnitt für Abschnitt füllen, zum Schluss die Etiketten einfärben (§4).
 - Titel: `Lernzettel <Fach> – <Thema>` in der Zettel-Sprache (en `<Subject> – Study Sheet`, fr `Fiche de révision – <thème>`).
 - Echte Zeichen schreiben (ä, Ü, ², →), keine `\u`-Escapes: dabei entstehen leicht falsche Buchstaben (Ú statt Ü).
+- **Keine Claude-Docs-Werkzeuge verfügbar?** Dann statt des Docs die Markdown-Datei aus B.1 mitliefern (lässt sich in Notion, Obsidian, Google Docs einfügen) und das sagen.
 
 **B. PDF** – *nicht* den PDF-Export der Docs nehmen (LaTeX erscheint als roher Code, Lösungen stehen offen unter den Fragen). Stattdessen:
-1. Den fertigen Zettel als Markdown-Datei schreiben, Inhalt identisch zum Doc, nach `%USERPROFILE%\Documents\Lernzettel\<Titel>.md` (oder in den Ordner, den der Nutzer nennt). Byline als Klartext, Toggles als `<details><summary>…</summary>` mit Leerzeilen, LaTeX als ```latex-Blöcke, Etiketten wie in §4.
-2. Diagramme: pro Widget `read(…, engine="widget", payload={"kind":"screenshot"})`; das PNG landet als Datei in `tool-results`. In der Markdown-Datei mit `![Kernaussage](<absoluter PNG-Pfad>)` an der Stelle des Diagramms einbinden.
-3. Rendern: `python -I -X utf8 "%USERPROFILE%\.claude\skills\lernzettel\build_pdf.py" "<Titel>.md" --lang de|en|fr|es --aids "FS,Buch"`. `--aids` = Kürzel der erlaubten Hilfsmittel (weglassen, wenn keine). Das Skript setzt die Formeln (KaTeX), färbt Etiketten-Absätze, Kurzmarken und Hilfsmittel-Marken nach §4, setzt Quellenmarken klein und grau, lässt rechts Rand für Notizen und verschiebt alle Lösungen in einen Lösungsteil am Ende. Braucht Edge oder Chrome und Internet.
-4. PDF ansehen (Read mit `pages`), mindestens Seiten mit Formeln, Tabellen, Grafiken und den Lösungsteil. Fehler im Markdown beheben, neu rendern.
-5. PDF mit SendUserFile schicken und den Doc-Link nennen.
+1. Den fertigen Zettel als Markdown-Datei schreiben, Inhalt identisch zum Doc, als `<Titel>.md` in den Ausgabeordner (Tabelle „Umgebung“ oben, oder den Ordner, den der Nutzer nennt). Byline als Klartext, Toggles als `<details><summary>…</summary>` mit Leerzeilen, LaTeX als ```latex-Blöcke, Etiketten wie in §4.
+2. Diagramme: pro Docs-Widget `read(…, engine="widget", payload={"kind":"screenshot"})`; das PNG landet als Datei. Ohne Widget das Diagramm als SVG-Datei schreiben oder mit Python (matplotlib) als PNG zeichnen. In der Markdown-Datei mit `![Kernaussage](<absoluter Bildpfad>)` an der Stelle des Diagramms einbinden.
+3. Rendern: `python -X utf8 "<Skill-Ordner>/build_pdf.py" "<Titel>.md" --lang de|en|fr|es --aids "FS,Buch"`. `--aids` = Kürzel der erlaubten Hilfsmittel (weglassen, wenn keine). Das Skript setzt die Formeln (KaTeX), färbt Etiketten-Absätze, Kurzmarken und Hilfsmittel-Marken nach §4, setzt Quellenmarken klein und grau, lässt rechts Rand für Notizen und verschiebt alle Lösungen in einen Lösungsteil am Ende. Läuft offline (KaTeX und marked liegen im Ordner `vendor/`). Druckt mit Edge, Chrome oder Chromium; ist keiner installiert, mit Playwright (`pip install playwright && playwright install chromium`). Scheitert beides, dem Nutzer die .md-Datei geben und den Fehler nennen; nie ein PDF mit rohem LaTeX ausliefern.
+4. PDF ansehen (Seiten als Bild lesen; in der App z. B. mit `pdftoppm -png -r 80` in Bilder umwandeln und ansehen), mindestens Seiten mit Formeln, Tabellen, Grafiken und den Lösungsteil. Fehler im Markdown beheben, neu rendern.
+5. PDF dem Nutzer geben (Tabelle „Umgebung“) und den Doc-Link nennen.
 
 ## 11. Prüfung vor der Lieferung (Pflicht, nie überspringen)
 
@@ -238,7 +251,7 @@ Ein Lernzettel mit Fehlern ist schlimmer als keiner: Man lernt den Fehler. Desha
 ### 11.1 Das Material prüfen (Fehler in den Notizen aufdecken)
 
 Nicht nur die Stellen prüfen, die in den Zettel kommen, sondern das **gesamte prüfungsrelevante Material Zeile für Zeile**:
-- **Rechnungen:** jede Rechnung in Notizen, Tafelbildern und Lehrerlösungen mit Python nachrechnen (`python -I -c "…"`), nicht im Kopf. Einheiten mitprüfen (Einheitenprobe), Zehnerpotenzen, Vorzeichen, Rundung.
+- **Rechnungen:** jede Rechnung in Notizen, Tafelbildern und Lehrerlösungen mit Python nachrechnen (Code-Ausführung), nicht im Kopf. Einheiten mitprüfen (Einheitenprobe), Zehnerpotenzen, Vorzeichen, Rundung.
 - **Formeln:** gegen Buch/Formelsammlung abgleichen; Dimension prüfen (passt die Einheit?).
 - **Fakten:** Daten, Namen, Zuordnungen (wer erfand/schrieb/sagte was), Definitionen gegen Buch und andere Notizen.
 - **Textarbeit:** Zitate Wort für Wort und Vers-/Zeilenangaben gegen den Primärtext; Metrum, Reim, Stilmittel selbst neu bestimmen statt übernehmen.
@@ -253,7 +266,7 @@ Jeder Fund kommt in „Fehler und Widersprüche in deinem Material“, mit Beleg
 1. **Behauptungsliste:** Alle prüfbaren Aussagen des Zettels herausziehen – jede Zahl, Formel, Rechnung, jedes Datum, jeden Namen, jedes Zitat, jede Seiten-/Versangabe, jede Lösung.
 2. **Jede einzelne gegen ihre Quelle prüfen:** Zahl/Rechnung → mit Python neu rechnen, möglichst auf einem zweiten Weg (Probe einsetzen, Einheitenprobe, Größenordnung); Zitat → im Primärtext suchen; Seitenzahl → im Material nachsehen; Faktum → steht es im Material? Wenn nicht: als Zusatzwissen/Nur im Buch markiert, oder streichen.
 3. **Übungs- und Selbsttest-Lösungen:** jede Aufgabe neu lösen, ohne auf die eigene Lösung zu schauen, dann vergleichen.
-4. **Unabhängige Zweitprüfung durch einen Subagenten** (Agent-Tool, frischer Kontext): Er bekommt das Material (Pfade/Links) und den Zettel (Doc-Link oder die .md-Datei) mit dem Auftrag: „Finde jeden fachlichen Fehler im Lernzettel, jeden Fehler im Material, den der Zettel nicht meldet, jede Aussage ohne Beleg im Material, jedes fehlende Prüfungsthema. Rechne alles nach. Liste nur Funde mit Fundstelle und Begründung.“ Jeden Fund selbst nachprüfen, berechtigte beheben. Bei mehr als 2 echten Funden eine zweite Runde mit neuem Subagenten.
+4. **Unabhängige Zweitprüfung durch einen Subagenten** (Agent-Tool, frischer Kontext; gibt es keinen, selbst einen zweiten, getrennten Durchgang machen: Material und Zettel neu lesen, als prüfe eine fremde Lehrkraft, mit demselben Auftrag): Er bekommt das Material (Pfade/Links) und den Zettel (Doc-Link oder die .md-Datei) mit dem Auftrag: „Finde jeden fachlichen Fehler im Lernzettel, jeden Fehler im Material, den der Zettel nicht meldet, jede Aussage ohne Beleg im Material, jedes fehlende Prüfungsthema. Rechne alles nach. Liste nur Funde mit Fundstelle und Begründung.“ Jeden Fund selbst nachprüfen, berechtigte beheben. Bei mehr als 2 echten Funden eine zweite Runde mit neuem Subagenten.
 5. **Form:** Doc einmal komplett lesen (`read` als view): Tippfehler, falsche Sonderzeichen, zusammengelaufene Verse, kaputte Tabellen. PDF ansehen: Formeln gesetzt, Grafiken vollständig, Lösungen am Ende.
 
 **Unsicher bleibt unsicher:** Was sich nicht sicher klären lässt, wird nicht als Tatsache hingeschrieben, sondern kommt in „Offene Fragen an die Lehrkraft“.

@@ -50,20 +50,30 @@ Ein [Claude Code](https://claude.com/claude-code)-Skill, der aus deinem Unterric
 
 ## Installation
 
+### In der Claude-App (claude.ai, Desktop, Mobil)
+
+1. [`lernzettel-skill.zip`](https://github.com/j0shua389/lernzettel-skill/releases/latest/download/lernzettel-skill.zip) herunterladen (nicht entpacken).
+2. In Claude unter **Einstellungen → Funktionen** die **Code-Ausführung** einschalten.
+3. Unter **Einstellungen → Funktionen → Skills** auf **Skill hochladen** klicken und die Zip-Datei wählen. Je nach App-Version heißt das Menü auch **Customize → Skills**.
+4. In einem neuen Chat Notizen, Fotos, Arbeitsblätter oder alte Arbeiten anhängen und fragen:
+
+> Mach mir einen Lernzettel für die Physik-Kursarbeit am 18.12., Themen: Kondensator und elektrisches Feld. Erlaubt ist die Formelsammlung. Im Anhang sind meine Notizen und die letzte KA.
+
+Claude erstellt dann das Doc (falls Claude Docs verfügbar ist, sonst eine Markdown-Datei) und das PDF zum Herunterladen.
+
+### In Claude Code
+
 ```bash
 git clone https://github.com/j0shua389/lernzettel-skill ~/.claude/skills/lernzettel
 ```
 
-Unter Windows ist das Ziel `%USERPROFILE%\.claude\skills\lernzettel`. Danach in Claude Code einfach fragen, z. B.:
-
-> Mach mir einen Lernzettel für die Physik-Kursarbeit am 18.12., Themen: Kondensator und elektrisches Feld. Notizen und die letzte KA sind im Ordner `Physik/`.
-
-Oder direkt `/lernzettel` aufrufen.
+Unter Windows ist das Ziel `%USERPROFILE%\.claude\skills\lernzettel`. Danach einfach fragen wie oben, oder `/lernzettel` aufrufen.
 
 **Voraussetzungen**
-- Claude Code; für das Doc den Claude-Docs-Connector.
-- Python 3, Microsoft Edge oder Google Chrome.
-- Internet beim Rendern, weil marked und KaTeX von jsDelivr geladen werden.
+- Python 3 (in der Claude-App über die Code-Ausführung schon da).
+- Für das PDF: Edge, Chrome oder Chromium; ohne diese druckt das Skript mit Playwright (`pip install playwright && playwright install chromium`).
+- Kein Internet nötig: KaTeX und marked liegen in `vendor/` bei.
+- Für das Doc: Claude Docs (optional).
 
 ## PDF selbst rendern
 
