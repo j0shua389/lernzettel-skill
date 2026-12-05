@@ -18,6 +18,13 @@ Ein Skill für [Claude](https://claude.ai), der aus deinem Unterrichtsmaterial e
 
   Fehler in deinen Notizen stehen in einem eigenen Abschnitt.
 - **Nichts erfinden.** Unsicheres landet unter „Offene Fragen an die Lehrkraft“.
+- **Erst das Material, dann der Zettel.** Jede Seite jeder Quelle wird abgehakt. Konventionen, Schemata, Musterlösungen und die Reihenfolge des Unterrichts werden übernommen. Seitenzahlen stammen aus deiner Ausgabe, z. B. Reclam, und werden nie geschätzt. Die Stoffgrenze („bis S. 145“) wird eingehalten.
+- **Verständlich.**
+  - Vorausgesetzte Grundlagen (LGS, Funktionsgraphen …) werden kurz erklärt.
+  - Jeder neue Begriff und jeder Rechenschritt wird beim ersten Auftreten erklärt, mit Einheit und Zahlenbeispiel.
+  - Jedes Symbol hat genau eine Bedeutung.
+  - Zu jedem Vorgang gibt es eine Erklärkette.
+- **Saubere Grafiken.** Skizzen aus deinen Notizen werden neu gezeichnet, Achsen beschriftet, nichts überlappt. Jede PDF-Seite wird vor der Lieferung angesehen. Zu breite Formeln werden automatisch verkleinert.
 - **Länge passend zum Stoff.** Kleines Thema ¼–½ Seite, großes 1–2 Seiten, gewichtet nach Prüfungsrelevanz (★★★/★★/★). Das ergibt kein Skript, aber auch keine Textwand.
 - **Prüfungskompetenz.**
   - Operatoren und was sie verlangen
