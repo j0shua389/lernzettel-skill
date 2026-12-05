@@ -1,20 +1,20 @@
 # Lernzettel – ein Claude-Skill für prüfungsnahe Lernzettel
 
-Ein [Claude Code](https://claude.com/claude-code)-Skill, der aus deinem Unterrichtsmaterial einen sehr guten Lernzettel macht: unterrichtstreu, fehlergeprüft, auf die Kursarbeit zugeschnitten. Er funktioniert in jedem Fach, jeder Klassenstufe und jeder Sprache. Geliefert wird immer **ein Claude Doc und ein PDF** zum Import in GoodNotes, Notability & Co.
+Ein Skill für [Claude](https://claude.ai), der aus deinem Unterrichtsmaterial einen sehr guten Lernzettel macht: unterrichtstreu, fehlergeprüft, auf die Kursarbeit zugeschnitten. Er funktioniert in jedem Fach, jeder Klassenstufe und jeder Sprache. Geliefert wird immer **ein Claude Doc und ein PDF** zum Import in GoodNotes, Notability & Co.
 
 ➡️ Beispiel: [examples/beispiel-physik-kondensator.pdf](examples/beispiel-physik-kondensator.pdf)
 
 ## Was der Skill macht
 
 - **Notizen sind das Lernmaterial.** Rangfolge: Lehrkraft > eigene Notizen/Arbeitsblätter > Buch (nur so weit im Unterricht behandelt) > Web. Was nur im Buch steht, wird weggelassen oder gelb markiert. Buchtext wird nie abgeschrieben.
-- **Themen und Notizen finden.** Er nimmt die Themenliste der Lehrkraft oder deine Angaben, sucht dazu in deinen Dateien (lokal, Drive, Notion, Docs) und zeigt in einer Abdeckungstabelle, wo Notizen fehlen. Lücken meldet er, statt sie still zu füllen.
+- **Themen und Notizen finden.** Er nimmt die Themenliste der Lehrkraft oder deine Angaben, sucht dazu in deinen Anhängen, Projektdateien und verbundenen Diensten (Drive, Notion) und zeigt in einer Abdeckungstabelle, wo Notizen fehlen. Lücken meldet er, statt sie still zu füllen.
 - **Alte Kursarbeiten und Tests auswerten.** Aus korrigierten Arbeiten liest er die Vorlieben der Lehrkraft (Randbemerkungen, Erwartungshorizont, Punkte) und deine wiederkehrenden Fehler. Daraus werden Lehrerhinweise, Fehlerfallen an der passenden Stelle, ein Abschnitt „Deine Schwachstellen“ und mehr Übungen zu genau diesen Punkten.
 - **Erlaubte Hilfsmittel.** Ist eine Formelsammlung, ein Wörterbuch, ein Atlas oder ein Gesetzestext erlaubt, erstellt er einen **Hilfsmittel-Wegweiser**: was nachschlagen, was auswendig, wo es steht.
 - **Fehler aufdecken.** Vor der Lieferung prüft er Pflicht und gründlich:
   - jede Rechnung mit Python nachgerechnet
   - jedes Zitat, jede Versangabe und Seitenzahl geprüft
   - Widersprüche zwischen den Quellen aufgelöst
-  - eine unabhängige Zweitprüfung durch einen Subagenten
+  - eine getrennte, unabhängige Zweitprüfung des fertigen Zettels
 
   Fehler in deinen Notizen stehen in einem eigenen Abschnitt.
 - **Nichts erfinden.** Unsicheres landet unter „Offene Fragen an die Lehrkraft“.
@@ -50,30 +50,22 @@ Ein [Claude Code](https://claude.com/claude-code)-Skill, der aus deinem Unterric
 
 ## Installation
 
-### In der Claude-App (claude.ai, Desktop, Mobil)
-
 1. [`lernzettel-skill.zip`](https://github.com/j0shua389/lernzettel-skill/releases/latest/download/lernzettel-skill.zip) herunterladen (nicht entpacken).
-2. In Claude unter **Einstellungen → Funktionen** die **Code-Ausführung** einschalten.
-3. Unter **Einstellungen → Funktionen → Skills** auf **Skill hochladen** klicken und die Zip-Datei wählen. Je nach App-Version heißt das Menü auch **Customize → Skills**.
+2. In Claude (claude.ai oder Desktop-App) unter **Einstellungen → Funktionen** die **Code-Ausführung** einschalten.
+3. Unter **Einstellungen → Funktionen → Skills** auf **Skill hochladen** klicken und die Zip-Datei wählen. In neueren Versionen liegt das unter **Customize → Skills**.
 4. In einem neuen Chat Notizen, Fotos, Arbeitsblätter oder alte Arbeiten anhängen und fragen:
 
 > Mach mir einen Lernzettel für die Physik-Kursarbeit am 18.12., Themen: Kondensator und elektrisches Feld. Erlaubt ist die Formelsammlung. Im Anhang sind meine Notizen und die letzte KA.
 
-Claude erstellt dann das Doc (falls Claude Docs verfügbar ist, sonst eine Markdown-Datei) und das PDF zum Herunterladen.
+Claude erstellt das Doc (sonst eine Markdown-Datei) und das PDF zum Herunterladen. Hochgeladene Skills stehen auch in der Mobil-App zur Verfügung.
 
-### In Claude Code
+Alles läuft in Claudes Code-Umgebung: KaTeX und marked liegen im Skill bei, das PDF braucht kein Internet.
 
-```bash
-git clone https://github.com/j0shua389/lernzettel-skill ~/.claude/skills/lernzettel
-```
+<details><summary>Andere Umgebungen (Claude Code, API)</summary>
 
-Unter Windows ist das Ziel `%USERPROFILE%\.claude\skills\lernzettel`. Danach einfach fragen wie oben, oder `/lernzettel` aufrufen.
+Der Ordner funktioniert auch als Skill in Claude Code (`git clone https://github.com/j0shua389/lernzettel-skill ~/.claude/skills/lernzettel`) oder über die Skills-API. Für das PDF braucht `build_pdf.py` Python 3 und Edge, Chrome oder Chromium, sonst Playwright (`pip install playwright && playwright install chromium`).
 
-**Voraussetzungen**
-- Python 3 (in der Claude-App über die Code-Ausführung schon da).
-- Für das PDF: Edge, Chrome oder Chromium; ohne diese druckt das Skript mit Playwright (`pip install playwright && playwright install chromium`).
-- Kein Internet nötig: KaTeX und marked liegen in `vendor/` bei.
-- Für das Doc: Claude Docs (optional).
+</details>
 
 ## PDF selbst rendern
 
@@ -95,14 +87,14 @@ Das Skript macht Folgendes:
 
 ## English
 
-A Claude Code skill that turns class notes, board work, worksheets, textbook pages and past tests into a high-quality, exam-focused study sheet, delivered as a Claude Doc plus a GoodNotes-ready PDF. It works for any subject and language:
+A skill for Claude (claude.ai) that turns class notes, board work, worksheets, textbook pages and past tests into a high-quality, exam-focused study sheet, delivered as a Claude Doc plus a GoodNotes-ready PDF. It works for any subject and language:
 - class notes win over the textbook
 - every calculation and quote is checked
 - past tests reveal the teacher's preferences and your recurring mistakes
 - allowed exam aids get a lookup guide
 - a consistent six-colour label system marks what is what
 
-Install by cloning into `~/.claude/skills/lernzettel`.
+Install: download `lernzettel-skill.zip` from the latest release, enable code execution, then upload it under Settings → Capabilities → Skills.
 
 ## Lizenz
 

@@ -9,17 +9,13 @@ Ziel: ein Lernzettel, der direkt nach dem Erstellen fertig ist – fachlich korr
 
 Der Skill gilt für jedes Fach, jede Stufe (Unterstufe bis Uni) und jede Sprache. Sprache des Zettels = Unterrichtssprache des Fachs (Englisch-LK und Bili auf Englisch, Französisch auf Französisch, Latein und Physik auf Deutsch). Erklärungen, Etiketten und Überschriften in dieser Sprache; schwierige Fachbegriffe in Fremdsprachenfächern bei Bedarf mit Übersetzung in Klammern.
 
-**Umgebung.** Der Skill läuft in Claude Code (Desktop/CLI) und in der normalen Claude-App (claude.ai, Desktop, Mobil) mit aktivierter Code-Ausführung. Unterschiede:
+**Umgebung.** Gedacht für die Claude-App (claude.ai, Desktop, Mobil) mit eingeschalteter Code-Ausführung:
+- **Material:** Anhänge im Chat (liegen unter `/mnt/user-data/uploads/`), Projektdateien und verbundene Dienste (Google Drive, Notion …).
+- **Skill-Ordner** mit `build_pdf.py` und `vendor/`: meist `/mnt/skills/user/lernzettel/`; sonst `find / -name build_pdf.py -path "*lernzettel*" 2>/dev/null`.
+- **Ausgabe:** Dateien nach `/mnt/user-data/outputs/` schreiben und dem Nutzer als Download anbieten.
+- Läuft der Skill woanders (z. B. Claude Code), gelten dieselben Schritte mit den dortigen Ordnern und Werkzeugen.
 
-| | Claude Code | Claude-App |
-| --- | --- | --- |
-| Skill-Ordner (für `build_pdf.py`) | `~/.claude/skills/lernzettel/` | meist `/mnt/skills/user/lernzettel/`; sonst `find / -name build_pdf.py -path "*lernzettel*" 2>/dev/null` |
-| Material | Dateien, Ordner, Connectoren | Anhänge im Chat (unter `/mnt/user-data/uploads/`), Projektdateien, Connectoren (Drive, Notion …) |
-| Ausgabeordner | `~/Documents/Lernzettel/` oder vom Nutzer genannt | `/mnt/user-data/outputs/` |
-| PDF dem Nutzer geben | Datei senden (SendUserFile o. ä.) | Datei in `/mnt/user-data/outputs/` ablegen und als Download anbieten |
-| Zweitprüfung (§11.2) | Subagent | eigener zweiter Prüfdurchgang, falls kein Subagent-Werkzeug da ist |
-
-Fehlt ein Werkzeug (keine Claude Docs, kein Subagent, kein Diagramm-Widget), gilt jeweils der Ersatzweg im Abschnitt; der Rest des Skills bleibt gleich.
+Fehlt ein Werkzeug (keine Claude Docs, kein Diagramm-Widget), gilt der Ersatzweg im jeweiligen Abschnitt; der Rest bleibt gleich.
 
 ## 1. Was einen sehr guten Lernzettel ausmacht
 
@@ -49,7 +45,7 @@ Aus dem Material ermitteln, sonst einmal gesammelt fragen (nur was fehlt): Fach,
 
 Für jedes Thema aktiv nach Material suchen, nicht nur im Angehängten:
 - **Angehängtes zuerst vollständig lesen:** jede Seite, jedes Foto, jede PDF-Seite. Bilder ansehen, nicht nur Dateinamen. Handschrift sorgfältig entziffern; Unleserliches als offene Frage notieren, nicht raten.
-- **Weitere Quellen des Nutzers durchsuchen,** wenn er sie nennt oder die Werkzeuge dafür da sind: lokale Ordner, Chat-Anhänge und Projektdateien, Google Drive, Notion, Claude Docs, frühere Lernzettel desselben Fachs (dort auch Stil und Lehrerhinweise).
+- **Weitere Quellen des Nutzers durchsuchen,** wenn er sie nennt oder die Verbindungen dafür da sind: Chat-Anhänge, Projektdateien, Google Drive, Notion, Claude Docs, frühere Lernzettel desselben Fachs (dort auch Stil und Lehrerhinweise).
 - **Suchbegriffe breit wählen:** Themenwort, Synonyme, Fachbegriffe, Formelzeichen, die Begriffe in der Unterrichtssprache *und* auf Deutsch/Englisch (Bili!), Namen (Autoren, Personen), Daten der Stunden, Buchseiten.
 - **Abdeckungstabelle** im Kopf (bei mehr als 4 Themen auch im Zettel, Abschnitt „Quellen & Abdeckung“ am Ende):
 
@@ -266,7 +262,7 @@ Jeder Fund kommt in „Fehler und Widersprüche in deinem Material“, mit Beleg
 1. **Behauptungsliste:** Alle prüfbaren Aussagen des Zettels herausziehen – jede Zahl, Formel, Rechnung, jedes Datum, jeden Namen, jedes Zitat, jede Seiten-/Versangabe, jede Lösung.
 2. **Jede einzelne gegen ihre Quelle prüfen:** Zahl/Rechnung → mit Python neu rechnen, möglichst auf einem zweiten Weg (Probe einsetzen, Einheitenprobe, Größenordnung); Zitat → im Primärtext suchen; Seitenzahl → im Material nachsehen; Faktum → steht es im Material? Wenn nicht: als Zusatzwissen/Nur im Buch markiert, oder streichen.
 3. **Übungs- und Selbsttest-Lösungen:** jede Aufgabe neu lösen, ohne auf die eigene Lösung zu schauen, dann vergleichen.
-4. **Unabhängige Zweitprüfung durch einen Subagenten** (Agent-Tool, frischer Kontext; gibt es keinen, selbst einen zweiten, getrennten Durchgang machen: Material und Zettel neu lesen, als prüfe eine fremde Lehrkraft, mit demselben Auftrag): Er bekommt das Material (Pfade/Links) und den Zettel (Doc-Link oder die .md-Datei) mit dem Auftrag: „Finde jeden fachlichen Fehler im Lernzettel, jeden Fehler im Material, den der Zettel nicht meldet, jede Aussage ohne Beleg im Material, jedes fehlende Prüfungsthema. Rechne alles nach. Liste nur Funde mit Fundstelle und Begründung.“ Jeden Fund selbst nachprüfen, berechtigte beheben. Bei mehr als 2 echten Funden eine zweite Runde mit neuem Subagenten.
+4. **Unabhängige Zweitprüfung** in einem eigenen, getrennten Durchgang: Material und fertigen Zettel neu lesen, als prüfe eine fremde Lehrkraft, die den Zettel nicht geschrieben hat (gibt es ein Werkzeug für Subagenten, damit, sonst selbst). Auftrag: „Finde jeden fachlichen Fehler im Lernzettel, jeden Fehler im Material, den der Zettel nicht meldet, jede Aussage ohne Beleg im Material, jedes fehlende Prüfungsthema. Rechne alles nach. Liste nur Funde mit Fundstelle und Begründung.“ Jeden Fund selbst nachprüfen, berechtigte beheben. Bei mehr als 2 echten Funden nach dem Beheben eine weitere Runde.
 5. **Form:** Doc einmal komplett lesen (`read` als view): Tippfehler, falsche Sonderzeichen, zusammengelaufene Verse, kaputte Tabellen. PDF ansehen: Formeln gesetzt, Grafiken vollständig, Lösungen am Ende.
 
 **Unsicher bleibt unsicher:** Was sich nicht sicher klären lässt, wird nicht als Tatsache hingeschrieben, sondern kommt in „Offene Fragen an die Lehrkraft“.
@@ -275,7 +271,7 @@ Jeder Fund kommt in „Fehler und Widersprüche in deinem Material“, mit Beleg
 
 - [ ] Material vollständig geprüft (11.1), alle Funde im Fehler-Abschnitt?
 - [ ] Behauptungsliste abgearbeitet, alle Rechnungen mit Python nachgerechnet (11.2)?
-- [ ] Subagent-Prüfung gelaufen, alle berechtigten Funde behoben?
+- [ ] Zweitprüfung gelaufen, alle berechtigten Funde behoben?
 - [ ] Jedes Thema abgedeckt, jede Lücke gemeldet, nichts außerhalb der Themen im Kern?
 - [ ] Alte Arbeiten ausgewertet (falls vorhanden): Vorlieben als Lehrerhinweise, Schwachstellen als Fehlerfallen, Abschnitt und Übungen dazu?
 - [ ] Inhalt im Wortlaut des Unterrichts; Buch-only-Inhalte gelb markiert oder weggelassen?
@@ -288,4 +284,4 @@ Jeder Fund kommt in „Fehler und Widersprüche in deinem Material“, mit Beleg
 - [ ] Doc einmal komplett gelesen (`read` als view): Tippfehler, falsche Sonderzeichen, zusammengelaufene Verse?
 - [ ] PDF gerendert, angesehen und geschickt?
 
-**Abschluss-Bericht an den Nutzer** (3–5 Sätze): was abgedeckt ist, wie geprüft wurde (nachgerechnet, Subagent-Prüfung), welche Fehler im Material korrigiert wurden, welche Themen nur aus dem Buch stammen, was offen blieb (fehlende Notizen, unleserliche Stellen, Fragen an die Lehrkraft), dazu Doc-Link und PDF.
+**Abschluss-Bericht an den Nutzer** (3–5 Sätze): was abgedeckt ist, wie geprüft wurde (nachgerechnet, Zweitprüfung), welche Fehler im Material korrigiert wurden, welche Themen nur aus dem Buch stammen, was offen blieb (fehlende Notizen, unleserliche Stellen, Fragen an die Lehrkraft), dazu Doc-Link und PDF.
